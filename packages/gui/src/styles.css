@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: 'Inter', system-ui, sans-serif;
+  --bg: #0d0b08;
+  --surface: #161210;
+  --surface2: #1f1a14;
+  --surface3: #27201a;
+  --border: #3a2e22;
+  --border-light: #4d3d2d;
+  --text: #f5f0e8;
+  --text-muted: #a89880;
+  --text-dim: #6b5a47;
+  --blue: #ea6c00;
+  --blue-dark: #c55a00;
+  --blue-light: #f59e0b;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --purple: #c4a882;
+  --amber: #f97316;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+
+  /* modal / overlay */
+  --modal-bg: #1a1410;
+  --modal-border: #3a2e22;
+  --input-bg: #0d0b08;
+  --input-border: #3a2e22;
+  --input-focus: #ea6c00;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* ── Base button reset ──────────────────────────────── */
+button { font-family: var(--font); cursor: pointer; }
+input, select, textarea { font-family: var(--font); }

@@ -1,0 +1,65 @@
+{
+  "name": "@recvector/adapters",
+  "version": "0.1.4",
+  "description": "RecVector adapters - Chroma, OpenAI, Gemini, and Knex for @recvector/sdk",
+  "license": "MIT",
+  "author": "RecVector Contributors",
+  "homepage": "https://github.com/recvector/recvector#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/recvector/recvector.git",
+    "directory": "packages/adapters"
+  },
+  "bugs": {
+    "url": "https://github.com/recvector/recvector/issues"
+  },
+  "keywords": [
+    "recommendation",
+    "vector",
+    "embeddings",
+    "chroma",
+    "chromadb",
+    "openai",
+    "gemini",
+    "knex",
+    "adapter",
+    "recvector"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.js.map",
+    "dist/**/*.d.ts.map",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx/esm --test src/**/*.test.ts",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@google/genai": "^1.44.0",
+    "@recvector/sdk": "workspace:*",
+    "chromadb": "^3.3.1",
+    "knex": "^3.1.0",
+    "openai": "^6.27.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "connections": {
+    "user": {
+      "table": "users",
+      "id_column": "id"
+    },
+    "entity": {
+      "table": "material",
+      "id_column": "id"
+    },
+    "interactions": [
+      {
+        "name": "material_likes",
+        "table": "material_likes",
+        "user_fk": "user_id",
+        "entity_fk": "material_id",
+        "timestamp_column": "createdAt",
+        "base_weight": 1
+      }
+    ]
+  },
+  "aggregation": {
+    "time_fallback_hours": 4320
+  },
+  "features": {
+    "from_entity_table": "material",
+    "mappings": [
+      {
+        "name": "label",
+        "type": "categorical",
+        "source": {
+          "mode": "column",
+          "column": "label"
+        }
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "source": {
+          "mode": "column",
+          "column": "description"
+        }
+      },
+      {
+        "name": "type",
+        "type": "categorical",
+        "source": {
+          "mode": "column",
+          "column": "type"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+.grid-motion-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.grid-motion-container {
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-15deg) scale(1.2);
+}
+
+.grid-motion-row {
+  display: flex;
+  gap: 1rem;
+  will-change: transform;
+}
+
+.grid-motion-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

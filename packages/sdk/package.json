@@ -1,0 +1,75 @@
+{
+  "name": "@recvector/sdk",
+  "version": "0.1.8",
+  "description": "RecVector core SDK - AI-powered content-based recommendations for any database",
+  "license": "MIT",
+  "author": "RecVector Contributors",
+  "homepage": "https://github.com/recvector/recvector#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/recvector/recvector.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/recvector/recvector/issues"
+  },
+  "keywords": [
+    "recommendation",
+    "recommendations",
+    "vector",
+    "embeddings",
+    "similarity",
+    "content-based",
+    "sdk",
+    "ai"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "recvector": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.js.map",
+    "dist/**/*.d.ts.map",
+    "!dist/**/*.test.*",
+    "client/"
+  ],
+  "scripts": {
+    "build": "pnpm --filter @recvector/gui build && tsc --build && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}')\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx/esm --test src/**/*.test.ts",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "@recvector/adapters": "workspace:*",
+    "@types/express": "^5.0.0",
+    "@types/node": "^25.3.5",
+    "@types/supertest": "^6.0.0",
+    "supertest": "^7.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "commander": "^13.0.0",
+    "express": "^5.0.0",
+    "find-up": "^7.0.0",
+    "jiti": "^2.0.0",
+    "knex": "^3.0.0",
+    "open": "^10.0.0",
+    "pg": "^8.20.0",
+    "zod": "^4.3.6"
+  }
+}
